@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>LoyaltyNet.Modules.Registry.Application</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Infrastructure.Abstractions\Mediator\LoyaltyNet.Infrastructure.Mediator.Abstractions.csproj" />
+    <ProjectReference Include="..\Domain\LoyaltyNet.Modules.Registry.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

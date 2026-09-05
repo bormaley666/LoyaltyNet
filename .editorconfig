@@ -1,0 +1,149 @@
+root = true
+
+# ==============================================================================
+# General formatting rules for all files
+# ==============================================================================
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# 2-space indentation for config, markup, and project files
+[*.{json,yml,yaml,xml,csproj,props,targets,razor,cshtml,html,css,scss,js,ts,tsx}]
+indent_size = 2
+
+# ==============================================================================
+# C# (.NET 10 / C# 14) rules
+# ==============================================================================
+[*.cs]
+
+# ------------------------------------------------------------------------------
+# Modern C# Language Preferences (C# 12 - C# 14)
+# ------------------------------------------------------------------------------
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_prefer_braces = true:warning
+csharp_prefer_simple_using_statement = true:warning
+csharp_prefer_simple_default_expression = true:warning
+csharp_style_prefer_primary_constructors = true:suggestion
+csharp_style_prefer_collection_expression = true:suggestion
+csharp_style_prefer_field_keyword = true:suggestion
+
+# Disable expression-bodied member suggestions (IDE0022, IDE0025, IDE0027)
+csharp_style_expression_bodied_methods = false:none
+csharp_style_expression_bodied_properties = false:none
+csharp_style_expression_bodied_accessors = false:none
+
+# Pattern matching and null-checking
+csharp_style_pattern_matching_over_is_with_cast_check = true:warning
+csharp_style_pattern_matching_over_as_with_null_check = true:warning
+csharp_style_prefer_null_check_over_type_check = true:warning
+csharp_style_prefer_switch_expression = true:suggestion
+csharp_style_conditional_delegate_call = true:suggestion
+
+# Implicit vs. explicit typing ('var'): completely silent (no IDE0007/IDE0008 noise)
+csharp_style_var_for_built_in_types = true:none
+csharp_style_var_when_type_is_apparent = true:none
+csharp_style_var_elsewhere = true:none
+
+# Using directives sorting
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = false
+csharp_using_directive_placement = outside_namespace:warning
+
+# ------------------------------------------------------------------------------
+# Naming Conventions
+# ------------------------------------------------------------------------------
+# Shared naming styles
+dotnet_naming_style.pascal_case_style.capitalization = pascal_case
+
+dotnet_naming_style.begins_with_i.required_prefix = I
+dotnet_naming_style.begins_with_i.capitalization = pascal_case
+
+dotnet_naming_style.prefix_t_pascal_case.required_prefix = T
+dotnet_naming_style.prefix_t_pascal_case.capitalization = pascal_case
+
+dotnet_naming_style.prefix_underscore.required_prefix = _
+dotnet_naming_style.prefix_underscore.capitalization = camel_case
+
+# Interfaces: IService
+dotnet_naming_rule.interfaces_should_be_begun_with_i.severity = warning
+dotnet_naming_rule.interfaces_should_be_begun_with_i.symbols = interface
+dotnet_naming_rule.interfaces_should_be_begun_with_i.style = begins_with_i
+dotnet_naming_symbols.interface.applicable_kinds = interface
+
+# Type parameters: T, TEntity, TResult
+dotnet_naming_rule.type_parameters_must_begin_with_t.severity = warning
+dotnet_naming_rule.type_parameters_must_begin_with_t.symbols = type_parameters
+dotnet_naming_rule.type_parameters_must_begin_with_t.style = prefix_t_pascal_case
+dotnet_naming_symbols.type_parameters.applicable_kinds = type_parameter
+
+# Constants (ALL accessibility levels, including private): PascalCase
+dotnet_naming_rule.constants_must_be_pascal_case.severity = warning
+dotnet_naming_rule.constants_must_be_pascal_case.symbols = const_fields
+dotnet_naming_rule.constants_must_be_pascal_case.style = pascal_case_style
+dotnet_naming_symbols.const_fields.applicable_kinds = field
+dotnet_naming_symbols.const_fields.required_modifiers = const
+
+# Private fields (non-const): _logger, _repository
+dotnet_naming_rule.private_fields_with_underscore.severity = warning
+dotnet_naming_rule.private_fields_with_underscore.symbols = private_fields
+dotnet_naming_rule.private_fields_with_underscore.style = prefix_underscore
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private, private_protected
+
+# Non-private fields: PascalCase
+dotnet_naming_rule.constants_and_public_fields.severity = warning
+dotnet_naming_rule.constants_and_public_fields.symbols = public_and_const_fields
+dotnet_naming_rule.constants_and_public_fields.style = pascal_case_style
+dotnet_naming_symbols.public_and_const_fields.applicable_kinds = field
+dotnet_naming_symbols.public_and_const_fields.applicable_accessibilities = public, internal, protected, protected_internal
+dotnet_naming_symbols.public_and_const_fields.required_modifiers = const, static, readonly
+
+# Types, methods, properties, namespaces, events: PascalCase
+dotnet_naming_rule.types_and_members.severity = warning
+dotnet_naming_rule.types_and_members.symbols = types_and_members_symbols
+dotnet_naming_rule.types_and_members.style = pascal_case_style
+dotnet_naming_symbols.types_and_members_symbols.applicable_kinds = namespace, class, struct, enum, delegate, event, method, property
+
+# ------------------------------------------------------------------------------
+# Code Quality & Analyzer Tuning (.NET SDK & SonarAnalyzer)
+# ------------------------------------------------------------------------------
+# Disable ConfigureAwait(false) requirement (not needed in ASP.NET Core apps)
+dotnet_diagnostic.CA2007.severity = none
+
+# Disable requirement to seal internal classes (often conflicts with EF Core / mocking)
+dotnet_diagnostic.CA1852.severity = none
+
+# Disable uninstantiated internal class warning (false positives with DI, EF Core, and JSON serialization)
+dotnet_diagnostic.CA1812.severity = none
+
+# Downgrade static member suggestions to IDE hints (avoids build noise with DI services)
+dotnet_diagnostic.CA1822.severity = suggestion
+dotnet_diagnostic.S2325.severity = suggestion
+
+# Downgrade missing XML documentation comments to IDE hints
+dotnet_diagnostic.CS1591.severity = suggestion
+
+# Downgrade unused parameter warnings (common in interface implementations / delegates)
+dotnet_diagnostic.IDE0060.severity = suggestion
+
+# Forward CancellationToken to methods that take one
+dotnet_diagnostic.CA2016.severity = warning
+
+# Dispose objects before losing scope
+dotnet_diagnostic.CA2000.severity = warning
+
+# Split async method parameter validation
+dotnet_diagnostic.S4457.severity = none
+
+# Allow unused generic type parameters (commonly used in CQRS markers like IQuery<TResponse>)
+dotnet_diagnostic.S2326.severity = suggestion
+
+# Downgrade LINQ loop simplification suggestions to IDE hints
+dotnet_diagnostic.S3267.severity = suggestion
+
+dotnet_diagnostic.CA1848.severity = none
+dotnet_diagnostic.CA1040.severity = none

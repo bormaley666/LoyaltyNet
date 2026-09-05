@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>LoyaltyNet.Infrastructure.BackgroundJobs</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Hangfire" Version="1.8.25" />
+    <PackageReference Include="Hangfire.PostgreSql" Version="1.21.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Infrastructure.Abstractions\BackgroundJobs\LoyaltyNet.Infrastructure.BackgroundJobs.Abstractions.csproj" />
+    <ProjectReference Include="..\..\Shared\LoyaltyNet.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

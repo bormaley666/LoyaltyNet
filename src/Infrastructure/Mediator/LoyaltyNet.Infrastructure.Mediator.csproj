@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>LoyaltyNet.Infrastructure.Mediator</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Infrastructure.Abstractions\Mediator\LoyaltyNet.Infrastructure.Mediator.Abstractions.csproj" />
+  </ItemGroup>
+
+</Project>
